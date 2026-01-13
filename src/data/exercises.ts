@@ -1,0 +1,762 @@
+export type Exercise = {
+  id: string;
+  name: string;
+  muscle: string;
+  description: string;
+  image: string;
+  equipment: string;
+  series: string;
+  reps: string;
+  tips: string;
+  commonErrors: string;
+};
+
+export const exercisesByMuscle: Record<string, Exercise[]> = {
+  bicep: [
+    {
+      id: '1',
+      name: 'Curl con mancuernas',
+      muscle: 'Bicep',
+      description:
+        'Flexión de codos con mancuernas manteniendo los brazos pegados al cuerpo.',
+      image:
+        'https://hips.hearstapps.com/hmg-prod/images/bicep-curls-1655286150.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén los codos pegados al cuerpo; sube controlando el movement; baja lentamente sin balancear.',
+      commonErrors: 'Balancear el cuerpo; separar codos; usar demasiado peso.',
+    },
+    {
+      id: '2',
+      name: 'Curl con barra',
+      muscle: 'Bicep',
+      description: 'Curl de bíceps usando barra con agarre supino.',
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3ukMdb9FKFmkA5GpYOukDRtVxnkxIxNY3HQ&s',
+      equipment: 'Barra',
+      series: '3',
+      reps: '8-10',
+      tips: 'Mantén los codos pegados al cuerpo; sube controlando el movimiento; baja lentamente sin balancear.',
+      commonErrors: 'Balancear el cuerpo; separar codos; usar demasiado peso.',
+    },
+    {
+      id: '3',
+      name: 'Curl martillo',
+      muscle: 'Bicep',
+      description: 'Curl con agarre neutro para trabajar bíceps y braquial.',
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe08VAEKd6u1OnVw8PKyActfm9V0QM3Z2qzQ&s',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén los codos pegados al cuerpo; sube controlando el movimiento; baja lentamente sin balancear.',
+      commonErrors: 'Balancear el cuerpo; separar codos; usar demasiado peso.',
+    },
+    {
+      id: '4',
+      name: 'Curl concentrado',
+      muscle: 'Bicep',
+      description: 'Curl sentado aislando el bíceps para máxima activación.',
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZNhilf7ty-vAf5KAvWG0NO3enH-VSCOKQ6w&s',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén los codos pegados al cuerpo; sube controlando el movimiento; baja lentamente sin balancear.',
+      commonErrors: 'Balancear el cuerpo; separar codos; usar demasiado peso.',
+    },
+    {
+      id: '5',
+      name: 'Curl en banco inclinado',
+      muscle: 'Bicep',
+      description:
+        'Curl en banco inclinado para mayor estiramiento del bíceps.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/incline-dumbbell-curl/incline-dumbbell-curl-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén el torso estable; flexiona codos sin abrirlos; baja de forma controlada.',
+      commonErrors: 'Balancear el cuerpo; separar codos; usar demasiado peso.',
+    },
+    {
+      id: '41',
+      name: 'Curl con cuerda',
+      muscle: 'Bicep',
+      description: 'Curl en polea baja con cuerda.',
+      image:
+        'https://cdn.shopify.com/s/files/1/0269/5551/3900/files/Rope-Cable-Curl_6216e254-5f77-462c-9954-ea210fff8a70_600x600.png?v=1612137195',
+      equipment: 'Polea',
+      series: '3',
+      reps: '12',
+      tips: 'Separa la cuerda al final de la subida; codos fijos.',
+      commonErrors: 'Mover codos hacia adelante; balanceo.',
+    },
+    {
+      id: '42',
+      name: 'Curl Spider',
+      muscle: 'Bicep',
+      description: 'Curl apoyado en banco inclinado (pecho al banco).',
+      image:
+        'https://static.strengthlevel.com/images/exercises/spider-curl/spider-curl-800.jpg',
+      equipment: 'Barra',
+      series: '3',
+      reps: '10',
+      tips: 'Mantén los brazos perpendiculares al suelo; evita el balanceo.',
+      commonErrors: 'Acortar el rango inferior.',
+    },
+    {
+      id: '55',
+      name: 'Curl Zottman',
+      muscle: 'Bicep',
+      description: 'Curl con giro de muñeca en la bajada.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/zottman-curl/zottman-curl-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10',
+      tips: 'Sube en supinación; baja en pronación.',
+      commonErrors: 'Bajar muy rápido sin control del giro.',
+    },
+  ],
+  tricep: [
+    {
+      id: '6',
+      name: 'Fondos',
+      muscle: 'Tricep',
+      description: 'Extensión de brazos usando el peso corporal.',
+      image: 'https://www.feda.net/wp-content/uploads/2019/02/dip.jpg',
+      equipment: 'Peso libre',
+      series: '3',
+      reps: '12-15',
+      tips: 'Ejecuta el movimiento de forma controlada; mantén buena postura; evita impulsos.',
+      commonErrors: 'Bajar demasiado; abrir codos; perder control del torso.',
+    },
+    {
+      id: '7',
+      name: 'Extensión de tríceps con mancuerna',
+      muscle: 'Tricep',
+      description: 'Extensión por encima de la cabeza con mancuerna.',
+      image:
+        'https://eresfitness.com/wp-content/uploads/2019/09/Extensi%C3%B3n-de-tr%C3%ADceps-tras-nuca-con-mancuerna.jpg.webp',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén el core firme; controla la bajada; empuja sin bloquear los codos.',
+      commonErrors:
+        'Usar impulso; mala postura; rango de movimiento incompleto.',
+    },
+    {
+      id: '8',
+      name: 'Press cerrado',
+      muscle: 'Tricep',
+      description: 'Press de banca con agarre cerrado.',
+      image:
+        'https://eresfitness.com/wp-content/uploads/2019/11/Press-de-banca-con-agarre-cerrado.jpg.webp',
+      equipment: 'Barra',
+      series: '3',
+      reps: '8-10',
+      tips: 'Ejecuta el movimiento de forma controlada; mantén buena postura; evita impulsos.',
+      commonErrors:
+        'Arquear en exceso la espalda; bajar sin control; bloquear codos.',
+    },
+    {
+      id: '9',
+      name: 'Patada de tríceps',
+      muscle: 'Tricep',
+      description: 'Extensión del codo hacia atrás.',
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0e43sNy6UOgTut-XKxUiMvCm6btvUSYP6-A&s',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '12',
+      tips: 'Mantén el core firme; controla la bajada; empuja sin bloquear los codos.',
+      commonErrors:
+        'Usar impulso; mala postura; rango de movimiento incompleto.',
+    },
+    {
+      id: '43',
+      name: 'Press francés',
+      muscle: 'Tricep',
+      description: 'Extensión de codos con barra Z tumbado.',
+      image:
+        'https://eresfitness.com/wp-content/uploads/2019/05/Press-franc%C3%A9s.jpg.webp',
+      equipment: 'Barra',
+      series: '3',
+      reps: '10',
+      tips: 'Baja la barra hacia la frente; mantén codos cerrados.',
+      commonErrors: 'Abrir los codos; mover los hombros.',
+    },
+    {
+      id: '44',
+      name: 'Extensión en polea alta',
+      muscle: 'Tricep',
+      description: 'Extensión de codos con barra o cuerda.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/tricep-pushdown/tricep-pushdown-800.jpg',
+      equipment: 'Polea',
+      series: '3',
+      reps: '12-15',
+      tips: 'Codos pegados al cuerpo; extiende completamente.',
+      commonErrors:
+        'Alejar los codos del cuerpo; usar el peso del cuerpo para bajar.',
+    },
+  ],
+  hombro: [
+    {
+      id: '10',
+      name: 'Press militar con mancuerna',
+      muscle: 'Hombro',
+      description: 'Press vertical para deltoides.',
+      image:
+        'https://cdn.shopify.com/s/files/1/0754/7279/8002/files/What_Muscles_Do_Overhead_Press_Work4.webp?v=1726295388',
+      equipment: 'Mancuerna',
+      series: '4',
+      reps: '8-10',
+      tips: 'Eleva hasta la altura del hombro; usa poco peso; controla el descenso.',
+      commonErrors:
+        'Arquear en exceso la espalda; bajar sin control; bloquear codos.',
+    },
+    {
+      id: '11',
+      name: 'Elevaciones laterales',
+      muscle: 'Hombro',
+      description: 'Elevación de brazos para deltoide lateral.',
+      image:
+        'https://weighttraining.guide/wp-content/uploads/2016/05/dumbbell-lateral-raise-resized.png',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '12',
+      tips: 'Mantén brazos semiflexionados; sube hasta los hombros; evita balanceo.',
+      commonErrors:
+        'Usar impulso; mala postura; rango de movimiento incompleto.',
+    },
+    {
+      id: '12',
+      name: 'Elevaciones frontales',
+      muscle: 'Hombro',
+      description: 'Elevación frontal de brazos.',
+      image:
+        'https://cdn.shopify.com/s/files/1/1497/9682/files/How-to-Do-a-Dumbbell-Front-Raise.jpg?v=1666790661',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '12',
+      tips: 'Aprieta escápulas; usa peso ligero; controla todo el recorrido.',
+      commonErrors:
+        'Usar impulso; mala postura; rango de movimiento incompleto.',
+    },
+    {
+      id: '13',
+      name: 'Pájaros',
+      muscle: 'Hombro',
+      description: 'Elevaciones para deltoide posterior.',
+      image:
+        'https://anabolicaliens.com/cdn/shop/articles/5e8f4d15f7fa0a5c10ee0aef_dumbbell-rear-delt-fly-picture-anabolic-aliens.png?v=1644925066',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '12-15',
+      tips: 'Ejecuta el movimiento de forma controlada; mantén buena postura; evita impulsos.',
+      commonErrors:
+        'Usar impulso; mala postura; rango de movimiento incompleto.',
+    },
+    {
+      id: '14',
+      name: 'Arnold press',
+      muscle: 'Hombro',
+      description: 'Press con rotación para hombros.',
+      image:
+        'https://trainingstation.co.uk/cdn/shop/articles/arnold-press-muscles-used_2c0f97f9-a3c6-4b2a-a1a5-aa0f48d8e8ae_800x.webp?v=1752939283',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '8-10',
+      tips: 'Saca pecho; lleva la barra al pecho; controla el regreso.',
+      commonErrors:
+        'Usar impulso; mala postura; rango de movimiento incompleto.',
+    },
+    {
+      id: '31',
+      name: 'Press de hombros en máquina',
+      muscle: 'Hombro',
+      description: 'Empuje vertical sentado en máquina.',
+      image:
+        'https://atopedegym.com/wp-content/uploads/2023/11/prss-de-hombros-con-maquina.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén la espalda pegada al respaldo; no bloquees codos.',
+      commonErrors: 'Despegar la espalda; bajar poco.',
+    },
+    {
+      id: '32',
+      name: 'Face Pull',
+      muscle: 'Hombro',
+      description: 'Tracción hacia la cara para deltoide posterior.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/face-pull/face-pull-800.jpg',
+      equipment: 'Polea',
+      series: '3',
+      reps: '15',
+      tips: 'Lleva la cuerda hacia tus ojos; abre los codos; controla el retorno.',
+      commonErrors: 'Usar demasiado peso; tirar con los bíceps.',
+    },
+    {
+      id: '33',
+      name: 'Remo al mentón',
+      muscle: 'Hombro',
+      description: 'Tirar de la barra hacia arriba cerca del cuerpo.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/upright-row/upright-row-800.jpg',
+      equipment: 'Barra',
+      series: '3',
+      reps: '10-12',
+      tips: 'Codos siempre por encima de las muñecas; barra pegada al torso.',
+      commonErrors: 'Subir las muñecas más que los codos; balanceo.',
+    },
+    {
+      id: '58',
+      name: 'Press Arnold sentado',
+      muscle: 'Hombro',
+      description: 'Press con rotación sentado.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/arnold-press/arnold-press-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10',
+      tips: 'Rota las palmas mientras subes.',
+      commonErrors: 'Golpear las mancuernas.',
+    },
+    {
+      id: '61',
+      name: 'Lumberjack Press',
+      muscle: 'Hombro',
+      description: 'Empuje de barra desde un extremo hacia arriba.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/landmine-press/landmine-press-800.jpg',
+      equipment: 'Barra',
+      series: '3',
+      reps: '12 por lado',
+      tips: 'Mantén el core estable; extiende el brazo totalmente.',
+      commonErrors: 'Girar demasiado el torso.',
+    },
+  ],
+  espalda: [
+    {
+      id: '15',
+      name: 'Jalón al pecho',
+      muscle: 'Espalda',
+      description: 'Tracción vertical para dorsales.',
+      image:
+        'https://eresfitness.com/wp-content/uploads/2020/02/01971105-Cable-Pulldown-pro-lat-bar_Back_max.png',
+      equipment: 'Barra',
+      series: '4',
+      reps: '10-12',
+      tips: 'Espalda recta; lleva los codos atrás; controla la bajada.',
+      commonErrors:
+        'Inclinarse demasiado; llevar barra detrás del cuello; usar impulso.',
+    },
+    {
+      id: '16',
+      name: 'Remo con barra',
+      muscle: 'Espalda',
+      description: 'Remo inclinado para espalda media.',
+      image:
+        'https://mundoentrenamiento.com/wp-content/uploads/2019/10/remo-con-barra-1.jpg',
+      equipment: 'Barra',
+      series: '4',
+      reps: '8-10',
+      tips: 'Espalda recta; lleva los codos atrás; controla la bajada.',
+      commonErrors:
+        'Redondear la espalda; tirar con brazos; acortar recorrido.',
+    },
+    {
+      id: '17',
+      name: 'Remo con mancuerna',
+      muscle: 'Espalda',
+      description: 'Remo unilateral para dorsales.',
+      image:
+        'https://weighttraining.guide/wp-content/uploads/2017/01/bent-over-two-arm-dumbbell-row-resized.png',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10-12',
+      tips: 'Espalda recta; empuja con piernas; no redondees la espalda.',
+      commonErrors:
+        'Redondear la espalda; tirar con brazos; acortar recorrido.',
+    },
+    {
+      id: '18',
+      name: 'Peso muerto',
+      muscle: 'Espalda',
+      description: 'Levantamiento de peso desde el suelo.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/deadlift/deadlift-800.jpg',
+      equipment: 'Barra',
+      series: '3',
+      reps: '6-8',
+      tips: 'Espalda recta; empuja con piernas; no redondees la espalda.',
+      commonErrors:
+        'Redondear la espalda; tirar con brazos; acortar recorrido.',
+    },
+    {
+      id: '38',
+      name: 'Dominadas',
+      muscle: 'Espalda',
+      description: 'Tracción vertical con peso corporal.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/pull-ups/pull-ups-800.jpg',
+      equipment: 'Peso libre',
+      series: '3',
+      reps: 'Al fallo',
+      tips: 'Pasa la barbilla por encima de la barra; baja totalmente.',
+      commonErrors: 'Kipping (balanceo); no bajar completo.',
+    },
+    {
+      id: '39',
+      name: 'Remo en polea baja',
+      muscle: 'Espalda',
+      description: 'Remo sentado con agarre estrecho.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/seated-cable-row/seated-cable-row-800.jpg',
+      equipment: 'Polea',
+      series: '3',
+      reps: '10-12',
+      tips: 'Mantén la espalda recta; lleva el agarre al abdomen.',
+      commonErrors: 'Balancear el torso; encoger hombros.',
+    },
+    {
+      id: '40',
+      name: 'Pull-down con brazos rectos',
+      muscle: 'Espalda',
+      description: 'Aislamiento de dorsal en polea alta.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/straight-arm-pulldown/straight-arm-pulldown-800.jpg',
+      equipment: 'Polea',
+      series: '3',
+      reps: '12-15',
+      tips: 'Brazos casi rectos; tira con el dorsal, no con tríceps.',
+      commonErrors: 'Doblar codos; usar mucho peso.',
+    },
+    {
+      id: '57',
+      name: 'Remo T',
+      muscle: 'Espalda',
+      description: 'Remo con barra apoyada en un extremo.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/t-bar-row/t-bar-row-800.jpg',
+      equipment: 'Barra',
+      series: '4',
+      reps: '10',
+      tips: 'Mantén rodillas flexionadas; tira hacia el abdomen.',
+      commonErrors: 'Hacer fuerza con los lumbares.',
+    },
+  ],
+  pecho: [
+    {
+      id: '19',
+      name: 'Press de banca',
+      muscle: 'Pecho',
+      description: 'Empuje horizontal para pectorales.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/bench-press/bench-press-800.jpg',
+      equipment: 'Barra',
+      series: '4',
+      reps: '8-10',
+      tips: 'Saca pecho; lleva la barra al pecho; controla el regreso.',
+      commonErrors:
+        'Arquear en exceso la espalda; bajar sin control; bloquear codos.',
+    },
+    {
+      id: '20',
+      name: 'Aperturas con mancuerna',
+      muscle: 'Pecho',
+      description: 'Ejercicio de aislamiento para pecho.',
+      image:
+        'https://cdn.shopify.com/s/files/1/0269/5551/3900/files/Incline-Dumbbell-Fly_44d253c3-da60-45b2-b0ba-88a3bb79da09_600x600.png?v=1612137870',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '12',
+      tips: 'Codos semiflexionados; siente el estiramiento; junta las mancuernas arriba.',
+      commonErrors: 'Bajar demasiado; usar mucho peso; doblar codos de más.',
+    },
+    {
+      id: '34',
+      name: 'Press inclinado con mancuernas',
+      muscle: 'Pecho',
+      description: 'Press en banco inclinado para pectoral superior.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/incline-dumbbell-bench-press/incline-dumbbell-bench-press-800.jpg',
+      equipment: 'Mancuerna',
+      series: '4',
+      reps: '10',
+      tips: 'Banco a 30-45 grados; baja las mancuernas hasta el pecho.',
+      commonErrors:
+        'Inclinación excesiva (trabaja más hombro); chocar pesas arriba.',
+    },
+    {
+      id: '35',
+      name: 'Cruce de poleas',
+      muscle: 'Pecho',
+      description: 'Aducción de brazos en polea alta.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/cable-fly/cable-fly-800.jpg',
+      equipment: 'Polea',
+      series: '3',
+      reps: '12-15',
+      tips: 'Mantén el pecho fuera; cruza las manos ligeramente al final.',
+      commonErrors: 'Encoger hombros; usar impulso del tronco.',
+    },
+    {
+      id: '36',
+      name: 'Dips en paralelas (Pecho)',
+      muscle: 'Pecho',
+      description: 'Fondos con inclinación hacia adelante.',
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr_VouZoV2QYijKrwprKsihRY4hoWOKjpaVA&s',
+      equipment: 'Peso libre',
+      series: '3',
+      reps: 'Fallo técnico',
+      tips: 'Inclina el torso hacia adelante; codos hacia afuera.',
+      commonErrors: 'Mantenerse muy recto (trabaja más tríceps); rango corto.',
+    },
+    {
+      id: '37',
+      name: 'Pull-over con mancuerna',
+      muscle: 'Pecho',
+      description: 'Extensión de brazos sobre la cabeza tumbado.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/dumbbell-pullover/dumbbell-pullover-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '12',
+      tips: 'Mantén una ligera flexión de codos; baja hasta sentir el estiramiento.',
+      commonErrors: 'Flexionar demasiado los codos; bajar muy rápido.',
+    },
+    {
+      id: '49',
+      name: 'Press de banca con mancuernas',
+      muscle: 'Pecho',
+      description: 'Empuje horizontal con mancuernas.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/dumbbell-bench-press/dumbbell-bench-press-800.jpg',
+      equipment: 'Mancuerna',
+      series: '4',
+      reps: '8-10',
+      tips: 'Mayor rango que con barra; junta ligeramente arriba.',
+      commonErrors: 'Chocar mancuernas; perder estabilidad.',
+    },
+  ],
+  pierna: [
+    {
+      id: '21',
+      name: 'Sentadilla',
+      muscle: 'Pierna',
+      description: 'Flexión de piernas para trabajar tren inferior.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/squat/squat-800.jpg',
+      equipment: 'Barra',
+      series: '4',
+      reps: '8-10',
+      tips: 'Espalda recta; baja hasta que los muslos estén paralelos al suelo; sube empujando con los talones.',
+      commonErrors:
+        'Rodillas hacia adentro; espalda encorvada; levantar talones.',
+    },
+    {
+      id: '22',
+      name: 'Prensa',
+      muscle: 'Pierna',
+      description: 'Empuje de piernas en máquina.',
+      image:
+        'https://www.shutterstock.com/image-illustration/lever-angled-leg-press-male-260nw-2586714377.jpg',
+      equipment: 'Máquina',
+      series: '4',
+      reps: '10-12',
+      tips: 'No bloquees las rodillas al extender; baja de forma controlada.',
+      commonErrors:
+        'Bloquear rodillas; bajar demasiado rápido; despegar la cadera del asiento.',
+    },
+    {
+      id: '23',
+      name: 'Extensión de piernas',
+      muscle: 'Pierna',
+      description: 'Ejercicio de aislamiento para cuádriceps.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/leg-extension/leg-extension-800.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '12-15',
+      tips: 'Mantén el torso pegado al respaldo; controla el descenso del peso.',
+      commonErrors: 'Usar impulso; movimiento incompleto.',
+    },
+    {
+      id: '24',
+      name: 'Desplantes',
+      muscle: 'Pierna',
+      description: 'Paso adelante con flexión de pierna.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/lunge/lunge-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10 por pierna',
+      tips: 'Mantén el torso erguido; la rodilla no debe sobrepasar la punta del pie.',
+      commonErrors: 'Inclinarse hacia adelante; desequilibrio.',
+    },
+    {
+      id: '50',
+      name: 'Sentadilla Búlgara',
+      muscle: 'Pierna',
+      description: 'Zancada con pie trasero elevado.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/bulgarian-split-squat/bulgarian-split-squat-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10 por pierna',
+      tips: 'Mantén el torso erguido o levemente inclinado para glúteo.',
+      commonErrors: 'Rodilla inestable; banco muy alto.',
+    },
+    {
+      id: '54',
+      name: 'Step-up con mancuernas',
+      muscle: 'Pierna',
+      description: 'Subida a cajón con pesas.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/dumbbell-step-up/dumbbell-step-up-800.jpg',
+      equipment: 'Mancuerna',
+      series: '3',
+      reps: '10 por pierna',
+      tips: 'Empuja con la pierna de arriba; no te impulses con la de abajo.',
+      commonErrors: 'Saltar con el pie de apoyo.',
+    },
+    {
+      id: '25',
+      name: 'Curl femoral sentado',
+      muscle: 'Pierna',
+      description: 'Flexión de piernas en máquina para isquios.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/seated-leg-curl/seated-leg-curl-800.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '12',
+      tips: 'Mantén los muslos pegados al asiento; aprieta al final del movimiento.',
+      commonErrors: 'Levantar la cadera; movimiento demasiado rápido.',
+    },
+    {
+      id: '26',
+      name: 'Curl femoral acostado',
+      muscle: 'Pierna',
+      description: 'Flexión de piernas tumbado boca abajo.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/lying-leg-curl/lying-leg-curl-800.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '12',
+      tips: 'No despegues la pelvis del banco; baja el peso con control.',
+      commonErrors: 'Arquear la espalda lumbar; usar impulso.',
+    },
+    {
+      id: '27',
+      name: 'Peso muerto rumano',
+      muscle: 'Pierna',
+      description: 'Extensión de cadera para isquiotibiales.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/romanian-deadlift/romanian-deadlift-800.jpg',
+      equipment: 'Barra',
+      series: '4',
+      reps: '8-10',
+      tips: 'Mantén una ligera flexión de rodillas; baja la barra pegada a las piernas; espalda neutra.',
+      commonErrors: 'Encorvar la espalda; flexionar demasiado las rodillas.',
+    },
+    {
+      id: '56',
+      name: 'Good Morning',
+      muscle: 'Pierna',
+      description: 'Flexión de cadera con barra en hombros.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/good-morning/good-morning-800.jpg',
+      equipment: 'Barra',
+      series: '3',
+      reps: '10',
+      tips: 'Espalda siempre recta; empuja cadera hacia atrás.',
+      commonErrors: 'Encorvar la espalda; flexionar mucho rodillas.',
+    },
+    {
+      id: '30',
+      name: 'Hip Thrust',
+      muscle: 'Pierna',
+      description: 'Empuje de cadera con barra.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/hip-thrust/hip-thrust-800.jpg',
+      equipment: 'Barra',
+      series: '4',
+      reps: '8-12',
+      tips: 'Apoya las escápulas en el banco; barbilla hacia el pecho; aprieta glúteos arriba.',
+      commonErrors: 'Arquear lumbar; no completar el rango superior.',
+    },
+    {
+      id: '51',
+      name: 'Abductores en máquina',
+      muscle: 'Pierna',
+      description: 'Apertura de piernas en máquina.',
+      image:
+        'https://i.pinimg.com/originals/4e/b3/41/4eb341e52fd7b7591e0e67620ce2b1ce.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '15',
+      tips: 'Mantén la espalda en el respaldo; abre de forma controlada.',
+      commonErrors: 'Movimiento brusco; despegar glúteos.',
+    },
+    {
+      id: '28',
+      name: 'Elevación de talones sentado',
+      muscle: 'Pierna',
+      description: 'Ejercicio para el sóleo.',
+      image:
+        'https://static.strengthlevel.com/images/exercises/seated-calf-raise/seated-calf-raise-800.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '15-20',
+      tips: 'Rango de movimiento completo; mantén la contracción arriba un segundo.',
+      commonErrors: 'Rebotar el peso; rango corto.',
+    },
+    {
+      id: '29',
+      name: 'Elevación de talones de pie',
+      muscle: 'Pierna',
+      description: 'Ejercicio para el gastrocnemio.',
+      image:
+        'https://i.pinimg.com/474x/48/2d/8a/482d8a62c00828a90adcf7cb7e35b145.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '15-20',
+      tips: 'Baja los talones lo máximo posible; sube de forma explosiva.',
+      commonErrors: 'Doblar las rodillas; rebotar.',
+    },
+    {
+      id: '52',
+      name: 'Aductores en máquina',
+      muscle: 'Piernas',
+      description: 'Cierre de piernas en máquina.',
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU3mpJIieqdW6WJVw_Lm9vKnklVpyNdIfb-Q&s',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '15',
+      tips: 'Controla la fase de apertura para evitar lesiones.',
+      commonErrors: 'Soltar el peso de golpe.',
+    },
+    {
+      id: '53',
+      name: 'Sentadilla hack',
+      muscle: 'Piernas',
+      description:
+        'Efectivos para desarrollar las piernas, especialmente los cuádriceps',
+      image:
+        'https://i.pinimg.com/736x/a8/1b/d3/a81bd30d072074fa2648afdbe885f125.jpg',
+      equipment: 'Máquina',
+      series: '3',
+      reps: '15',
+      tips: 'Mantén siempre la espalda y la cabeza pegadas al respaldo, Coloca los pies a la anchura de los hombros, Baja de forma controlada hasta que tus muslos rompan el paralelo.',
+      commonErrors:
+        'Levantar los talones, Bloquear las rodillas, Uso de inercia.',
+    },
+  ],
+};
